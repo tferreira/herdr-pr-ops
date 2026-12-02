@@ -428,11 +428,15 @@ function saveTaskPrs() {
 
 const URGENCY = { blocked: 0, done: 1, working: 2, idle: 3, unknown: 4 };
 
-// Live agents on a PR, most urgent first. See lib/agentlink.js for how an
-// agent is matched to a PR.
+// Live agents on a PR, most urgent first. A live deploy agent comes before
+// all others: it is what you watch while a PR ships, and an earlier agent
+// that is done would otherwise take enter and the badge from it. See
+// lib/agentlink.js for how an agent is matched to a PR.
 function agentsFor(pr) {
   if (pr.work) return agents.has(pr.agentPane) ? [agents.get(pr.agentPane)] : [];
-  return (links.get(pr.url) || []).slice().sort((a, b) => (URGENCY[a.agent_status] ?? 9) - (URGENCY[b.agent_status] ?? 9));
+  const dep = deployOf(pr);
+  const rank = (a) => (dep && a === dep.agent ? -1 : (URGENCY[a.agent_status] ?? 9));
+  return (links.get(pr.url) || []).slice().sort((a, b) => rank(a) - rank(b));
 }
 
 function agentFor(pr) {

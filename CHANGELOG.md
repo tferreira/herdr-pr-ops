@@ -3,6 +3,13 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0 the
 board, keys and config can still change between minor versions.
 
+## 0.12.1 - 2026-12-02
+
+### Fixed
+- `enter` on a PR being deployed jumps to the deploy agent. Before, an
+  earlier agent on the same PR that was done took `enter` and the card's
+  badge.
+
 ## 0.12.0 - 2026-11-27
 
 ### Added

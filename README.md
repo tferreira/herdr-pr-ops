@@ -306,6 +306,8 @@ plugin: it only draws the board.
   changes has a pending review request again; the PR waits In review.
 - **CircleCI approval jobs** waiting "on hold" count as passing CI.
 - PRs you approved leave To review unless you are re-requested.
+- **Approvals** on a Ready to ship card count reviewers whose latest verdict,
+  among the PR's last 20 reviews, is an approval.
 - **In progress** holds work that has no PR yet: tasks started with `n`, and
   any agent sitting on a feature branch (not main/master) of a repo in your
   `orgs`. The card shows the ticket or branch and the agent's own title; once

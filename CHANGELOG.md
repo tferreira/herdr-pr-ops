@@ -5,6 +5,10 @@ board, keys and config can still change between minor versions.
 
 ## 0.13.0 - 2026-12-03
 
+### Added
+- Ready to ship cards show how many reviewers approved (`2 APPROVALS`),
+  counting each reviewer's latest verdict among the last 20 reviews.
+
 ### Fixed
 - A comment that opens with an HTML comment (`<!-- ... -->`) no longer
   counts as one to answer. Bots mark the status card they edit in place that

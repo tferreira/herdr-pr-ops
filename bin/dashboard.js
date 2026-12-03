@@ -735,6 +735,8 @@ function chips(pr, bg) {
   if (pr.ci === "pass") out.push(S("✓ CI", { fg: C.green, bg }));
   else if (pr.ci === "fail") out.push(S("✕ CI", { fg: C.red, bg, bold: true }));
   else if (pr.ci === "pending") out.push(S(`${SWEEP[(tick >> 1) % 4]} CI`, { fg: C.amber, bg }));
+  // Spelled out: a bare check mark already means CI passed and agent done.
+  if (pr.tab === "mine" && pr.col === 3 && pr.approvals) out.push(S(`${pr.approvals} APPROVAL${pr.approvals > 1 ? "S" : ""}`, { fg: C.green, bg }));
   if (pr.conflict) out.push(S("▲ CONFLICT", { fg: C.red, bg, bold: true }));
   if (pr.isDraft) out.push(S("DRAFT", { fg: C.dim, bg }));
   if (pr.tab === "mine" && pr.toAnswer) out.push(S(`⁇ ${pr.toAnswer} TO ANSWER`, { fg: C.amber, bg, bold: true }));

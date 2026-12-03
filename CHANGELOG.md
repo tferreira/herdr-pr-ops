@@ -3,6 +3,13 @@
 Versions follow [semantic versioning](https://semver.org). Before 1.0 the
 board, keys and config can still change between minor versions.
 
+## 0.13.0 - 2026-12-03
+
+### Fixed
+- A comment that opens with an HTML comment (`<!-- ... -->`) no longer
+  counts as one to answer. Bots mark the status card they edit in place that
+  way, and some post from a plain user account the bot check misses.
+
 ## 0.12.1 - 2026-12-02
 
 ### Fixed

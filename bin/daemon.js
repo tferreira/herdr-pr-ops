@@ -23,7 +23,7 @@ const label = (pr) => `${pr.repoName}#${pr.number}`;
 
 function notify(title, body, sound = "request") {
   try {
-    herdr(["notification", "show", title, "--body", body, "--sound", sound]);
+    herdr(["notification", "show", title, "--body", body, "--sound", config().sound === false ? "none" : sound]);
   } catch (e) {
     log("notify failed:", e.message);
   }

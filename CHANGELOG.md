@@ -8,6 +8,7 @@ board, keys and config can still change between minor versions.
 ### Added
 - Ready to ship cards show how many reviewers approved (`2 APPROVALS`),
   counting each reviewer's latest verdict among the last 20 reviews.
+- `"sound": false` in `config.json` keeps notifications silent.
 
 ### Fixed
 - A comment that opens with an HTML comment (`<!-- ... -->`) no longer

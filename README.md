@@ -205,6 +205,7 @@ optional and changes apply on the next scan.
   "repoRoots": ["~/code"],
   "repos": { "acme/api": "~/work/api" },
   "pollSeconds": 60,
+  "sound": true,
   "agentKind": "claude",
   "icons": "nerd",
   "worktreePath": "{repo}/.claude/worktrees/pr-{number}",
@@ -240,6 +241,7 @@ optional and changes apply on the next scan.
 | `repoRoots` | `~/code`, `~/src`, `~/projects`, `~/repos`, `~/git`, `~/dev` | where clones live |
 | `repos` | | explicit `owner/name` → path |
 | `pollSeconds` | `60` | scan interval |
+| `sound` | `true` | `false`: notifications pop up without a sound |
 | `openLinks` | `auto` | `o` / `f`: `browser`, `copy` (OSC 52 to your terminal's clipboard), or `auto` (copy on a machine without a display, like plain SSH) |
 | `agentKind` | `claude` | default agent, any [Herdr agent kind](https://herdr.dev) |
 | `agents` | `auto` | agents `a` switches between; `auto` finds Claude Code, Codex, Gemini, OpenCode, Cursor, Copilot, Amp and Qwen on the PATH |
